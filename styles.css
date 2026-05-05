@@ -1,0 +1,99 @@
+:root {
+  color-scheme: dark;
+  --bg0: #060a14;
+  --bg1: #050b1a;
+  --ink: rgba(245, 248, 255, 0.92);
+  --muted: rgba(245, 248, 255, 0.72);
+  --ring: rgba(74, 167, 255, 0.32);
+  --glow: rgba(74, 167, 255, 0.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--ink);
+  background:
+    radial-gradient(900px 700px at 50% 40%, rgba(74, 167, 255, 0.18), transparent 60%),
+    radial-gradient(700px 500px at 20% 20%, rgba(255, 255, 255, 0.08), transparent 55%),
+    radial-gradient(700px 500px at 80% 80%, rgba(74, 167, 255, 0.12), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+}
+
+.hero {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+}
+
+.card {
+  width: min(720px, 100%);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 28px 20px 26px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 13, 28, 0.52);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  width: min(360px, 70vw);
+  height: auto;
+  display: block;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10), 0 18px 60px var(--glow);
+  transform: translateZ(0);
+}
+
+.title {
+  margin: 18px 0 6px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: clamp(28px, 4.6vw, 44px);
+  line-height: 1.06;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(14px, 2vw, 18px);
+  line-height: 1.5;
+}
+
+.ticker {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 167, 255, 0.30);
+  box-shadow: 0 0 0 4px rgba(74, 167, 255, 0.10);
+  background: rgba(7, 18, 38, 0.55);
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo {
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+
+  .logo:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 22px 80px rgba(74, 167, 255, 0.30);
+  }
+}
